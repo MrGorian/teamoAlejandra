@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Quieres ir al cine conmigo? 🍿❤️</title>
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Una invitación romántica interactiva y divertida para ir al cine.">
+  <meta name="theme-color" content="#fff0f3">
+  <!-- Google Fonts para tipografía premium y amigable -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Estilos principales -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="background-music" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="particles-canvas"></canvas>
+  <!-- Canvas de fondo para corazones y brillos flotantes a 60 FPS -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Pantalla de carga (Loading Box) -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-box">
+      <div class="heart-spinner"></div>
+      <h3 class="loading-title">Procesando respuesta...</h3>
+      <p class="loading-sub">Conectando con el Servidor del Amor ❤️</p>
+    </div>
+  </div>
+  
+
+
+
+  <!-- Contenedor Principal de la Tarjeta -->
+  <main class="app-container">
+    
+    <!-- PANTALLA 1: LA PREGUNTA PRINCIPAL -->
+    <div id="card-proposal" class="card active">
+      <div class="card-icon-header">👰❤️</div>
+      <img src="propuesta.jpeg" alt="Imagen Romántica" class="proposal-img">
+      <h1 class="proposal-title">¿Quieres ser mi novia?</h1>
+      <p class="proposal-subtitle">Si o si</p>
+      
+      <div class="buttons-wrapper" id="buttons-container">
+        <button id="btn-yes" class="btn btn-yes">Sí ❤️</button>
+        <button id="btn-no" class="btn btn-no">No...</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 2: SUSCRIPCIÓN MENSUAL FALSA-->
+    <div id="card-payment" class="card hidden card-subscription-mode">
+      
+      <div class="sub-left-panel">
+        <div>
+          <div class="sub-badge-premium sub-animate-item" style="animation-delay: 0.1s;">👑 PREMIUM</div>
+          <h2 class="sub-main-title sub-animate-item" style="animation-delay: 0.18s;">Contrato Noviazgo Pro</h2>
+          <p class="sub-main-subtitle sub-animate-item" style="animation-delay: 0.26s;">Desbloquea los beneficios exclusivos de una relación formal a paridad de frames.</p>
+          
+          <div class="sub-features-list">
+            <div class="sub-feature-item sub-animate-item" style="animation-delay: 0.34s;">
+              <span class="sub-feature-icon">💞</span>
+              <div class="sub-feature-text">
+                <strong>Abrazos y Besos Ilimitados</strong>
+                <span>Soporte técnico emocional prioritario 24/7.</span>
+              </div>
+            </div>
+            <div class="sub-feature-item sub-animate-item" style="animation-delay: 0.42s;">
+              <span class="sub-feature-icon">⚡</span>
+              <div class="sub-feature-text">
+                <strong>Fidelidad y empatía a 144 FPS</strong>
+                <span>Cero caídas de latencia ni lag en la comunicación, sin juicios.</span>
+              </div>
+            </div>
+            <div class="sub-feature-item sub-animate-item" style="animation-delay: 0.50s;">
+              <span class="sub-feature-icon">🔒</span>
+              <div class="sub-feature-text">
+                <strong>Citas bonitas</strong>
+                <span>(En la medida de lo posible y que se incluya dentro del presupuesto, con mejores rendimientos a futuro).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="sub-price-container sub-animate-item" style="animation-delay: 0.58s;">
+          <div class="sub-price-number">0.00 <span class="sub-price-period">/ siempre</span></div>
+          <div class="sub-price-subtext">
+            <strong>Términos del acuerdo:</strong><br>
+            Tu inversión: <strong>Tu atención y fidelidad</strong>.<br>
+            Mi rendimiento: <strong>Darte amor eterno. ❤️</strong>
+          </div>
+        </div>
+      </div>
+      
+      <div class="sub-right-panel">
+        <div class="sub-right-header sub-animate-item" style="animation-delay: 0.15s;">
+          <span class="sub-form-title">Autenticación de Amor</span>
+        </div>
+        
+        <form id="fake-payment-form" onsubmit="return false;" novalidate>
+          <div class="form-row sub-animate-item" style="animation-delay: 0.25s;">
+            <div class="form-group col">
+              <label for="card-first-name">Nombre</label>
+              <div class="input-icon-wrapper">
+                <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <input type="text" id="card-first-name" placeholder="Ej. Amor" required autocomplete="off">
+              </div>
+            </div>
+            <div class="form-group col">
+              <label for="card-last-name">Apellido</label>
+              <div class="input-icon-wrapper">
+                <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <input type="text" id="card-last-name" placeholder="Ej. Mío" required autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group sub-animate-item" style="animation-delay: 0.35s;">
+            <label for="card-email">Correo electrónico</label>
+            <div class="input-icon-wrapper">
+              <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <input type="email" id="card-email" placeholder="juntos@parasiempre.com" required autocomplete="off">
+            </div>
+          </div>
+          
+          <div class="form-group sub-animate-item" style="animation-delay: 0.45s;">
+            <label for="card-number">Número de tarjeta</label>
+            <div class="input-icon-wrapper no-left-icon">
+              <input type="text" id="card-number" placeholder="7777 1234 5678 9010" maxlength="19" required autocomplete="off">
+              <span class="card-brand-icon"></span>
+            </div>
+          </div>
+          
+          <div class="form-row sub-animate-item" style="animation-delay: 0.55s;">
+            <div class="form-group col flex-1">
+              <label for="card-expiry">Fecha de Inicio</label>
+              <div class="input-icon-wrapper">
+                <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5" required autocomplete="off">
+              </div>
+            </div>
+            <div class="form-group col flex-1">
+              <label for="card-cvv">CVV (Código Te Quiero)</label>
+              <div class="input-icon-wrapper">
+                <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <input type="password" id="card-cvv" placeholder="143" maxlength="4" required autocomplete="off">
+              </div>
+            </div>
+            <div class="form-group col flex-1-5">
+              <label for="card-promo">Token de Acceso</label>
+              <div class="input-icon-wrapper">
+                <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                <input type="text" id="card-promo" placeholder="Ej. AMOR" value="NOVIA_2026" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-checkbox-group sub-animate-item" style="animation-delay: 0.65s;">
+            <input type="checkbox" id="card-agree" checked required>
+            <label for="card-agree">Acepto comprometerme de forma sincera, compartir momentos divertidos y NO GHOSTEAR NI DEJARTE NI SERTE INFIEL. ❤️</label>
+          </div>
+          
+          <button type="submit" id="btn-pay" class="btn btn-pay sub-animate-item" style="animation-delay: 0.75s;">Confirmar Noviazgo</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="card-success" class="card hidden">
+      <div class="success-hearts-anim">👑✨❤️</div>
+      <h2 class="success-title">¡Suscripción Exitosa! 😍</h2>
+      <p class="success-subtitle">Has desbloqueado el estatus de la novia y futura esposa.</p>
+      
+      <div class="cinema-details">
+        <span class="cinema-badge">Estatus: Oficial 🔒</span>
+        <h3 class="cinema-date">¡Gracias por aceptar! ❤️</h3>
+        <p class="cinema-sub">Has completado el despliegue de nuestra historia en producción. Prometo cuidarte siempre.</p>
+      </div>
+
+      <button id="btn-restart" class="btn-restart">Volver a intentar 🔄</button>
+    </div>
+
+  </main>
+
+  <!-- Scripts principales -->
+  <script src="app.js"></script>
+</body>
+</html>
